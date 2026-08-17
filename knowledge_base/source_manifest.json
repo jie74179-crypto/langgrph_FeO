@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "created_date": "2026-07-31",
+  "project": "FeO烧结机理最小知识库",
+  "purpose": "为规则引擎提供可追溯的机理依据，并为RAG生成专家解释提供原始文献入口",
+  "scope": {
+    "rule_ids": ["M001", "M002", "M003", "M004", "M005"],
+    "language": ["en"],
+    "source_policy": "仅收录已核验的原始研究全文入口；摘要均为中文转述，不作为原文替代",
+    "important_warning": "文献中的实验配比、温度、压力和返矿比例不得直接作为柳钢规则阈值，必须结合字段定义、量纲和历史数据重新标定"
+  },
+  "sources": [
+    {
+      "source_id": "OTS2022_WATER",
+      "priority": "core",
+      "title": "Determining Optimum Water Content for Iron Ore Granulation using Agitation Torque of Wet Ore Powder",
+      "authors": [
+        "Tomotaka Otsu",
+        "Hideya Nakamura",
+        "Shuji Ohsaki",
+        "Satoru Watano",
+        "Shohei Fujiwara",
+        "Takahide Higuchi"
+      ],
+      "year": 2022,
+      "journal": "ISIJ International",
+      "volume": "62",
+      "issue": "7",
+      "pages": "1381-1388",
+      "doi": "10.2355/isijinternational.ISIJINT-2022-009",
+      "article_url": "https://doi.org/10.2355/isijinternational.ISIJINT-2022-009",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/62/7/62_ISIJINT-2022-009/_pdf",
+      "access": "open_access_pdf",
+      "license": "CC BY-NC-ND 4.0",
+      "evidence_type": "laboratory_granulation_experiment",
+      "mapped_rules": ["M001"],
+      "topics": ["granulation", "moisture", "liquid_saturation", "permeability"],
+      "mapped_project_variables": ["水分相关过程变量"],
+      "supported_claims_zh": [
+        "加水量是决定湿法制粒效果的关键变量，适宜水分与颗粒间液桥和饱和状态有关。",
+        "最佳水分随矿粉孔隙率、粒度及混矿性质变化，因此不宜用跨厂固定水分阈值。",
+        "在该实验体系中，最佳制粒状态接近孔隙由水充填的过渡区，可通过搅拌转矩峰值识别。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "3.2 Wet Granulation",
+        "3.3 Comparison between Torque Profile and Fine Particle Fraction",
+        "4 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "论文没有研究柳钢原料体系。",
+        "论文没有直接给出生石灰比例的通用阈值。",
+        "适合作为M001中“水分存在原料依赖的适宜区间”的机理依据。"
+      ]
+    },
+    {
+      "source_id": "ZHO2016_BINDER",
+      "priority": "core",
+      "title": "Influence of Binder Dosage on Granule Structure and Packed Bed Properties in Iron Ore Sintering Process",
+      "authors": [
+        "Hao Zhou",
+        "Mingxi Zhou",
+        "Damien Paul O'Dea",
+        "Benjamin George Ellis",
+        "Jianzhong Chen",
+        "Ming Cheng"
+      ],
+      "year": 2016,
+      "journal": "ISIJ International",
+      "volume": "56",
+      "issue": "11",
+      "pages": "1920-1928",
+      "doi": "10.2355/isijinternational.ISIJINT-2016-298",
+      "article_url": "https://doi.org/10.2355/isijinternational.ISIJINT-2016-298",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/56/11/56_ISIJINT-2016-298/_pdf",
+      "access": "open_access_pdf",
+      "evidence_type": "laboratory_granulation_and_packed_bed_experiment",
+      "mapped_rules": ["M001"],
+      "topics": ["granulation", "moisture", "hydrated_lime", "bed_voidage", "permeability"],
+      "mapped_project_variables": ["shengshihui", "水分相关过程变量"],
+      "supported_claims_zh": [
+        "水分与石灰类黏结剂共同影响制粒结构、料层空隙率和透气性。",
+        "在相同水分下，该实验中增加消石灰改善了制粒和床层透气性，但改善存在饱和效应。",
+        "生石灰字段与论文中的消石灰并非完全等价，因此只能迁移机理方向，不能直接迁移配比阈值。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "3 Results and Discussion",
+        "4 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "研究对象是消石灰，不是工厂字段所称生石灰的直接同义替代。",
+        "论文中的3 wt%饱和现象只适用于其试验混合料，不应直接写成柳钢阈值。",
+        "适合作为M001中“水分—石灰耦合影响制粒与透气性”的依据。"
+      ]
+    },
+    {
+      "source_id": "SAI2013_BTP",
+      "priority": "core",
+      "title": "Non-linear State Estimator for the On-line Control of a Sinter Plant",
+      "authors": ["Jesús Saiz", "Maria José Posada"],
+      "year": 2013,
+      "journal": "ISIJ International",
+      "volume": "53",
+      "issue": "9",
+      "pages": "1658-1664",
+      "doi": "10.2355/isijinternational.53.1658",
+      "article_url": "https://doi.org/10.2355/isijinternational.53.1658",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/53/9/53_1658/_pdf",
+      "access": "open_access_pdf",
+      "evidence_type": "industrial_online_control_and_12_month_validation",
+      "mapped_rules": ["M002", "M003", "M004", "M005"],
+      "topics": ["burn_through_point", "windbox_temperature", "strand_speed", "coke_rate", "return_fines", "industrial_control"],
+      "mapped_project_variables": ["烧结终点相关变量", "jiaofen", "风箱温度", "机速", "fankuang"],
+      "supported_claims_zh": [
+        "烧结终点位置和温度可作为在线热状态控制的核心状态量，并可通过风箱温度剖面估计。",
+        "工业控制需要联合调节机速、焦粉和返矿，而不是仅根据单一温度作判断。",
+        "论文在两座工业烧结厂进行了约12个月验证，说明BTP用于监督控制具有工程可行性。"
+      ],
+      "recommended_sections": [
+        "1 Introduction",
+        "3 Thermal Control Model",
+        "4 Model Validation",
+        "6 Automatic Control",
+        "7 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "论文中倒数第二风箱对应的最佳BTP位置取决于具体设备长度和风箱布置。",
+        "柳钢必须先把现有字段映射到风箱编号、机速、料层厚度和终点定义。",
+        "适合作为M002的主要工程依据，并为M003-M005提供控制耦合背景。"
+      ]
+    },
+    {
+      "source_id": "ZHA2012_CO_FEO",
+      "priority": "core",
+      "title": "Effects of Circulated Flue Gas Components on Iron Ore Sintering",
+      "authors": [
+        "Helei Zhang",
+        "Mingjun Rao",
+        "Zhenyu Fan",
+        "Yuanbo Zhang",
+        "Guanghui Li",
+        "Tao Jiang"
+      ],
+      "year": 2012,
+      "journal": "ISIJ International",
+      "volume": "52",
+      "issue": "12",
+      "pages": "2139-2144",
+      "doi": "10.2355/isijinternational.52.2139",
+      "article_url": "https://doi.org/10.2355/isijinternational.52.2139",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/52/12/52_2139/_pdf/-char/en",
+      "access": "open_access_pdf",
+      "evidence_type": "laboratory_sinter_pot_gas_composition_experiment",
+      "mapped_rules": ["M003"],
+      "topics": ["reducing_atmosphere", "carbon_monoxide", "oxygen_potential", "FeO", "reducibility"],
+      "mapped_project_variables": ["jiaofen", "FeO_value", "热状态相关变量"],
+      "supported_claims_zh": [
+        "烧结气氛的氧势和CO含量会改变烧结行为。",
+        "该实验指出，过量CO会提高成品烧结矿FeO并降低还原性，为“还原性气氛增强导致FeO升高风险”提供直接依据。",
+        "jiaofen只能被视为影响热量与还原性气氛的上游变量，不能把焦粉比例与FeO写成无条件单调关系。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "3.2.1 Effect of O2 Content",
+        "3.2.2 Effect of CO Content",
+        "4 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "论文研究的是循环烟气组分，不是直接改变焦粉配比。",
+        "适合支持M003的机理链“焦粉/燃烧状态—气氛—FeO”，不支持直接复制焦粉阈值。",
+        "规则应联合BTP温度、风箱温度或氧势代理变量判断。"
+      ]
+    },
+    {
+      "source_id": "SIN2021_AIRFLOW",
+      "priority": "core",
+      "title": "Iron Ore Sintering in Milli-Pot: Comparison to Pilot Scale and Identification of Maximum Resistance to Air Flow",
+      "authors": [
+        "Tejbir Singh",
+        "Huibin Li",
+        "Guangqing Zhang",
+        "Subhasish Mitra",
+        "Geoffrey Evans",
+        "Damien O'Dea",
+        "Tom Honeyands"
+      ],
+      "year": 2021,
+      "journal": "ISIJ International",
+      "volume": "61",
+      "issue": "5",
+      "pages": "1469-1478",
+      "doi": "10.2355/isijinternational.ISIJINT-2020-574",
+      "article_url": "https://doi.org/10.2355/isijinternational.ISIJINT-2020-574",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/61/5/61_ISIJINT-2020-574/_pdf",
+      "access": "open_access_pdf",
+      "license": "CC BY-NC-ND 4.0",
+      "evidence_type": "milli_pot_experiment_with_pilot_scale_comparison",
+      "mapped_rules": ["M003", "M004"],
+      "topics": ["airflow_resistance", "pressure_drop", "flame_front", "coke_rate", "temperature_profile"],
+      "mapped_project_variables": ["南北风箱负压/流量", "南北风箱温度", "jiaofen"],
+      "supported_claims_zh": [
+        "料层气流阻力决定火焰前沿传播速度，并进一步影响产量和质量。",
+        "压力与温度同点测量能够识别烧结过程中最大阻力区，说明气流与热状态应联合诊断。",
+        "焦粉变化会改变热状态，但其影响需要通过气流阻力和温度剖面共同解释。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "2 Experimental",
+        "3 Results and Discussion",
+        "4 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "milli-pot与工业烧结机尺寸不同。",
+        "论文支持气流—温度耦合，不直接给出南北差值阈值。",
+        "M004的南北不平衡阈值必须从柳钢健康工况分布中确定。"
+      ]
+    },
+    {
+      "source_id": "ZHO2015_RESISTANCE",
+      "priority": "core",
+      "title": "Factors Controlling High-temperature Zone Resistance to Airflow during Iron Ore Sintering",
+      "authors": [
+        "Hao Zhou",
+        "Mingxi Zhou",
+        "Zihao Liu",
+        "Ming Cheng",
+        "Kunzan Qiu",
+        "Kefa Cen"
+      ],
+      "year": 2015,
+      "journal": "ISIJ International",
+      "volume": "55",
+      "issue": "12",
+      "pages": "2556-2565",
+      "doi": "10.2355/isijinternational.ISIJINT-2015-311",
+      "article_url": "https://doi.org/10.2355/isijinternational.ISIJINT-2015-311",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/55/12/55_ISIJINT-2015-311/_pdf",
+      "access": "open_access_pdf",
+      "evidence_type": "fundamental_bed_resistance_experiment_and_model",
+      "mapped_rules": ["M004"],
+      "topics": ["high_temperature_zone", "airflow_resistance", "suction", "melt", "voidage", "permeability"],
+      "mapped_project_variables": ["南北风箱负压/流量", "南北风箱温度"],
+      "supported_claims_zh": [
+        "高温区气流阻力由温度、熔体、孔隙率、抽风驱动力和高温区厚度共同决定。",
+        "过多熔体和较差的气道结构会恶化高温区透气性。",
+        "因此南北两侧的压力、流量和温度不一致应被视为同一机理链上的多变量异常，而非孤立传感器偏差。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "3 Results",
+        "4 Discussion",
+        "5 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "最后一条属于根据论文机理对横向不均匀性的工程推断，论文没有直接进行柳钢南北对比实验。",
+        "应先排除传感器漂移、堵塞和漏风，再触发M004。",
+        "论文中的压力和焦率数值不应直接转成柳钢阈值。"
+      ]
+    },
+    {
+      "source_id": "WU2013_RETURN",
+      "priority": "core",
+      "title": "Sintering Behavior of Return Fines and their Effective Utilization Method",
+      "authors": [
+        "Shengli Wu",
+        "Juan Zhu",
+        "Jiaxin Fan",
+        "Guoliang Zhang",
+        "Shaoguo Chen"
+      ],
+      "year": 2013,
+      "journal": "ISIJ International",
+      "volume": "53",
+      "issue": "9",
+      "pages": "1561-1570",
+      "doi": "10.2355/isijinternational.53.1561",
+      "article_url": "https://doi.org/10.2355/isijinternational.53.1561",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/53/9/53_1561/_pdf",
+      "full_text_html_url": "https://www.jstage.jst.go.jp/article/isijinternational/53/9/53_1561/_html/-char/en",
+      "access": "open_access_html_and_pdf",
+      "evidence_type": "modeled_quasi_particle_granulation_and_bonding_experiment",
+      "mapped_rules": ["M005"],
+      "topics": ["return_fines", "granulation", "bonding", "melt_formation", "fuel_consumption"],
+      "mapped_project_variables": ["fankuang"],
+      "supported_claims_zh": [
+        "返矿循环量与制粒、液相生成、成品率和燃耗存在耦合，返矿类型和粒度也会改变作用方向。",
+        "返矿不能简单解释为越高越差或越低越好，适宜范围取决于返矿来源及其在准颗粒中的结构。",
+        "返矿异常规则应结合制粒、透气性、燃耗或终点状态，而不是只看fankuang单变量。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "2 Experimental",
+        "3 Results",
+        "4 Discussion",
+        "5 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "论文给出的约20%或不超过30 mass%分别对应特定返矿类型和实验定义。",
+        "在确认fankuang分母、返矿来源和量纲之前，禁止把上述数字写入规则引擎。",
+        "适合作为M005“返矿存在工况依赖的适宜范围”的主要依据。"
+      ]
+    },
+    {
+      "source_id": "YAM2013_RF_MEBIOS",
+      "priority": "core",
+      "title": "Improvement of Permeability of Sintering Bed by Adding Dry Particles to Granulated Raw Materials",
+      "authors": [
+        "Yasuhide Yamaguchi",
+        "Chikashi Kamijo",
+        "Masaru Matsumura",
+        "Takazo Kawaguchi"
+      ],
+      "year": 2013,
+      "journal": "ISIJ International",
+      "volume": "53",
+      "issue": "9",
+      "pages": "1538-1544",
+      "doi": "10.2355/isijinternational.53.1538",
+      "article_url": "https://doi.org/10.2355/isijinternational.53.1538",
+      "full_text_url": "https://www.jstage.jst.go.jp/article/isijinternational/53/9/53_1538/_pdf",
+      "access": "open_access_pdf",
+      "evidence_type": "pot_suction_and_direct_shear_experiment_with_commercial_application",
+      "mapped_rules": ["M001", "M005"],
+      "topics": ["return_fines", "dry_particles", "granulation", "bed_permeability", "bulk_density"],
+      "mapped_project_variables": ["fankuang", "水分相关过程变量"],
+      "supported_claims_zh": [
+        "返矿的加入方式和含水状态会改变准颗粒粒径、床层堆积密度和透气性。",
+        "该研究表明，把返矿作为干颗粒在制粒后加入可通过结构调控改善透气性。",
+        "这进一步说明fankuang比例相同并不代表机理状态相同，还需要考虑返矿加入方式与水分分配。"
+      ],
+      "recommended_sections": [
+        "Abstract",
+        "2 Experimental",
+        "3 Results and Discussion",
+        "4 Conclusions"
+      ],
+      "applicability_limits_zh": [
+        "如果柳钢工艺没有采用RF-MEBIOS式加料，不能直接迁移其操作结论。",
+        "论文主要支持返矿处理方式和水分分配的重要性。",
+        "当前数据若缺少返矿加入位置/含水状态，RAG解释应把这点列为未观测因素。"
+      ]
+    }
+  ],
+  "rule_source_map": {
+    "M001": ["OTS2022_WATER", "ZHO2016_BINDER", "YAM2013_RF_MEBIOS"],
+    "M002": ["SAI2013_BTP"],
+    "M003": ["ZHA2012_CO_FEO", "SAI2013_BTP", "SIN2021_AIRFLOW"],
+    "M004": ["SIN2021_AIRFLOW", "ZHO2015_RESISTANCE", "SAI2013_BTP"],
+    "M005": ["WU2013_RETURN", "YAM2013_RF_MEBIOS", "SAI2013_BTP"]
+  },
+  "retrieval_metadata_required": [
+    "source_id",
+    "title",
+    "doi",
+    "rule_ids",
+    "topics",
+    "section",
+    "page",
+    "evidence_type",
+    "claim_direction",
+    "applicability_limits",
+    "full_text_url"
+  ]
+}

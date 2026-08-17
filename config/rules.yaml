@@ -1,0 +1,185 @@
+schema_version: "1.0"
+
+project: "FeO烧结机理规则库"
+
+description: >
+  本规则库用于FeO烧结Agent原型。
+  historical_envelope类型的阈值来自当前历史数据前90%的统计分位数，
+  仅代表当前数据覆盖范围，不代表通用工艺极限。
+
+rules:
+
+  - rule_id: "M001"
+    name: "水分与生石灰配合异常"
+    mechanism_topic: "granulation_moisture_quicklime"
+    threshold_source: "historical_envelope"
+
+    description: >
+      一混水分、二混水分和生石灰比例中至少两个变量超出历史正常范围时，
+      提示制粒条件可能失配。
+
+    required_variables:
+      - "hun1_water"
+      - "hun2_water"
+      - "shengshihui"
+
+    thresholds:
+      hun1_water:
+        lower: 6.5854
+        upper: 7.4434
+
+      hun2_water:
+        lower: 5.4982
+        upper: 6.1144
+
+      shengshihui:
+        lower: 0.061199806
+        upper: 0.063460990
+
+    trigger:
+      minimum_outside_count: 2
+
+    evidence_sources:
+      - source_id: "OTS2022_WATER"
+        doi: "10.2355/isijinternational.ISIJINT-2022-009"
+
+      - source_id: "ZHO2016_BINDER"
+        doi: "10.2355/isijinternational.ISIJINT-2016-298"
+
+
+  - rule_id: "M002"
+    name: "烧结终点位置异常"
+    mechanism_topic: "burn_through_point"
+    threshold_source: "historical_envelope"
+
+    description: >
+      使用20至24号风箱温度最大值所在风箱作为烧结终点位置的近似指标。
+      当前风箱编号方向和目标位置尚未得到现场确认，因此暂不执行异常报警。
+
+    required_variables:
+      - "temp_20#bellow_sul"
+      - "temp_21#bellow_sul"
+      - "temp_22#bellow_sul"
+      - "temp_23#bellow_sul"
+      - "temp_24#bellow_sul"
+      - "temp_20#bellow_nor"
+      - "temp_21#bellow_nor"
+      - "temp_22#bellow_nor"
+      - "temp_23#bellow_nor"
+      - "temp_24#bellow_nor"
+
+    mapping_confirmed_by_plant: false
+
+    provisional_allowed_peak_boxes:
+      south:
+        - 20
+        - 21
+        - 24
+
+      north:
+        - 23
+
+    evidence_sources:
+      - source_id: "SAI2013_BTP"
+        doi: "10.2355/isijinternational.53.1658"
+
+
+  - rule_id: "M003"
+    name: "高焦粉与强热状态导致FeO升高风险"
+    mechanism_topic: "fuel_reduction_feo"
+    threshold_source: "historical_envelope"
+
+    description: >
+      焦粉比例和20至24号风箱最高温度同时高于历史95%分位数时，
+      标记局部高热状态和FeO升高风险。
+
+    required_variables:
+      - "jiaofen"
+      - "temp_20#bellow_sul"
+      - "temp_21#bellow_sul"
+      - "temp_22#bellow_sul"
+      - "temp_23#bellow_sul"
+      - "temp_24#bellow_sul"
+      - "temp_20#bellow_nor"
+      - "temp_21#bellow_nor"
+      - "temp_22#bellow_nor"
+      - "temp_23#bellow_nor"
+      - "temp_24#bellow_nor"
+
+    thresholds:
+      jiaofen_high: 0.037497262
+      combined_windbox_peak_temperature_high: 520.6
+
+    expected_feo_direction: "increase"
+
+    evidence_sources:
+      - source_id: "ZHA2012_CO_FEO"
+        doi: "10.2355/isijinternational.52.2139"
+
+      - source_id: "SIN2021_AIRFLOW"
+        doi: "10.2355/isijinternational.ISIJINT-2020-574"
+
+
+  - rule_id: "M004"
+    name: "南北气流与热状态失衡"
+    mechanism_topic: "lateral_airflow_imbalance"
+    threshold_source: "historical_envelope"
+
+    description: >
+      南北风箱平均温差和南北烟道压力差同时超出历史范围时，
+      提示横向气流或热状态可能失衡。
+
+    required_variables:
+      - "pressure_flue_sul"
+      - "pressure_flue_nor"
+      - "temp_20#bellow_sul"
+      - "temp_21#bellow_sul"
+      - "temp_22#bellow_sul"
+      - "temp_23#bellow_sul"
+      - "temp_24#bellow_sul"
+      - "temp_20#bellow_nor"
+      - "temp_21#bellow_nor"
+      - "temp_22#bellow_nor"
+      - "temp_23#bellow_nor"
+      - "temp_24#bellow_nor"
+
+    thresholds:
+      south_north_temperature_mean_difference:
+        lower: -51.16
+        upper: -4.24
+
+      south_north_pressure_difference:
+        lower: -0.1142
+        upper: -0.0150
+
+    evidence_sources:
+      - source_id: "SIN2021_AIRFLOW"
+        doi: "10.2355/isijinternational.ISIJINT-2020-574"
+
+      - source_id: "ZHO2015_RESISTANCE"
+        doi: "10.2355/isijinternational.ISIJINT-2015-311"
+
+
+  - rule_id: "M005"
+    name: "返矿循环负荷异常"
+    mechanism_topic: "return_fines_recirculation"
+    threshold_source: "historical_envelope"
+
+    description: >
+      返矿比例和焦粉比例同时处于历史高位时，
+      提示返矿循环负荷、燃料消耗和烧结效率风险。
+
+    required_variables:
+      - "fankuang"
+      - "jiaofen"
+
+    thresholds:
+      fankuang_high: 0.252991634
+      jiaofen_high: 0.037497262
+
+    evidence_sources:
+      - source_id: "WU2013_RETURN"
+        doi: "10.2355/isijinternational.53.1561"
+
+      - source_id: "YAM2013_RF_MEBIOS"
+        doi: "10.2355/isijinternational.53.1538"
